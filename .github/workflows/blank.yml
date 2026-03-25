@@ -1,5 +1,7 @@
 on: [push]
 
+permissions: write-all
+
 jobs:
   hello_world_job:
     runs-on: ubuntu-latest
@@ -8,3 +10,13 @@ jobs:
       - name: Hello world action step
         id: hello
         uses: MarshallOfSound/gh-act-test@320a38bfd573a2ca3a1fc38be8532508f828c45f
+
+      - name: Log token OAuth scopes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -D - -o /dev/null \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/rate_limit \
+          | grep -i -E '^(x-oauth-scopes|x-accepted-oauth-scopes|x-accepted-github-permissions):' || true
