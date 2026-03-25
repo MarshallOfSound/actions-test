@@ -1,5 +1,14 @@
 on: [push]
 
+permissions:
+  contents: write
+  id-token: write      # For OIDC auth in native publish
+  actions: write       # For downloading artifacts in signing workflows and triggering nested workflows
+  attestations: write  # For signed artifact uploads
+  checks: read         # For querying check-runs in check-ci-status
+  pull-requests: read
+  workflows: write
+
 jobs:
   hello_world_job:
     runs-on: ubuntu-latest
